@@ -766,7 +766,7 @@ main .button:disabled{opacity:.5;cursor:not-allowed}
 .school-masthead .brand-title{font-size:23px;line-height:1.25;color:#143e31}.school-masthead .brand-sub{font-size:11px}.school-masthead .header-actions{align-self:center;flex-wrap:wrap}
 .context-bar{background:#fff;box-shadow:0 6px 20px #173e3011}.ctx-heading{white-space:normal;line-height:1.5}
 .ctx-pickers .field{position:relative}.ctx-pickers label{display:flex;gap:7px;align-items:center;font-weight:900;font-size:12px;color:#274f3e}
-.ctx-pickers .field:nth-child(1) label:before{content:"١"}.ctx-pickers .field:nth-child(2) label:before{content:"٢"}.ctx-pickers .field:nth-child(3) label:before{content:"٣"}
+.ctx-pickers .field:nth-child(1) label:before{content:"1"}.ctx-pickers .field:nth-child(2) label:before{content:"2"}.ctx-pickers .field:nth-child(3) label:before{content:"3"}
 .ctx-pickers .field label:before{display:grid;place-items:center;width:21px;height:21px;flex:none;border-radius:7px;background:#e6f1e9;color:#1d5943;font-size:11px}
 .ctx-pickers select{background:#fbfdfb;border:1px solid #cdded0;min-height:46px}.ctx-meta .ctx-note{background:#edf6ee;padding:5px 11px;border-radius:10px}
 .teacher-entry{background:#f9fcf9;border:1px solid #d9e8df;border-radius:18px;padding:17px 19px;margin:0 0 21px;display:flex;align-items:center;justify-content:space-between;gap:17px;box-shadow:0 5px 17px #183e2b0b}
@@ -1495,7 +1495,7 @@ let running=false, tickHandle=null, deadlineMs=0, editId=null, editImage=null, e
 const el=(id)=>document.getElementById(id);
 const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function isValidDataImage(v){return typeof v==='string' && v.length<1800000 && /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(v)}
-const num=(v)=>Number(v||0).toLocaleString('ar-OM');
+const num=(v)=>Number(v||0).toLocaleString('en-US');
 const qCurrent=()=>state.questions[state.currentIndex]||null;
 const ansFor=(id)=>state.answers[id]||{};
 const isDone=(id)=>!!state.finalized[id];
@@ -1585,7 +1585,7 @@ function header(){
  if(!SCHOOL_NAME){
  return `<header class="masthead"><div class="brand"><div class="brand-mark">${ICONS.brand}</div><div>${SCHOOL_NAME?`<div class="brand-overline">${esc(SCHOOL_NAME)}</div>`:''}<div class="brand-title">ركلة ترجيحية</div><div class="brand-sub">مسابقات تعليمية وتقويم متمايز</div></div></div><div class="header-actions"><div class="date-pill">${today()}</div><button class="button white sm sound-control" data-action="toggleSound" title="تفعيل أو كتم المؤثرات">${state.settings.sounds?ICONS.sound:ICONS.mute}<span>${state.settings.sounds?'الصوت مفعّل':'الصوت مكتوم'}</span></button></div></header><nav class="tabs" aria-label="أقسام التطبيق">${nav.map(([id,label,icon])=>`<button class="tab ${current===id?'active':''}" data-action="tab" data-tab="${id}" aria-current="${current===id?'page':'false'}">${icon}<span>${label}</span></button>`).join('')}</nav>`;
  }
- return `<header class="masthead school-masthead home-shell-header"><div class="school-identity"><img class="school-logo" src="${SCHOOL_LOGO_DATA}" alt="شعار المدرسة" width="92" height="92"><div class="school-identity-copy"><div class="brand-overline school-name">${esc(DISPLAY_SCHOOL_NAME)}</div><div class="school-grades">الصفوف <bdi dir="ltr">(٨–١٠)</bdi></div></div></div><div class="home-brand-center"><div class="brand-title">ركلة ترجيحية</div><div class="brand-sub">مسابقات تعليمية وتقويم متمايز</div></div><div class="header-actions"><div class="date-pill">${today()}</div><button class="button white sm sound-control" type="button" data-action="toggleSound" title="تفعيل أو كتم المؤثرات">${state.settings.sounds?ICONS.sound:ICONS.mute}<span>${state.settings.sounds?'الصوت مفعّل':'الصوت مكتوم'}</span></button></div></header>${homeVisible?'':sectionTitleBar()}`;
+ return `<header class="masthead school-masthead home-shell-header"><div class="school-identity"><img class="school-logo" src="${SCHOOL_LOGO_DATA}" alt="شعار المدرسة" width="92" height="92"><div class="school-identity-copy"><div class="brand-overline school-name">${esc(DISPLAY_SCHOOL_NAME)}</div><div class="school-grades">الصفوف <bdi dir="ltr">(8–10)</bdi></div></div></div><div class="home-brand-center"><div class="brand-title">ركلة ترجيحية</div><div class="brand-sub">مسابقات تعليمية وتقويم متمايز</div></div><div class="header-actions"><div class="date-pill">${today()}</div><button class="button white sm sound-control" type="button" data-action="toggleSound" title="تفعيل أو كتم المؤثرات">${state.settings.sounds?ICONS.sound:ICONS.mute}<span>${state.settings.sounds?'الصوت مفعّل':'الصوت مكتوم'}</span></button></div></header>${homeVisible?'':sectionTitleBar()}`;
 }
 
 function runStatusStrip(){
